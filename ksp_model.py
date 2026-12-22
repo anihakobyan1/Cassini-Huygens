@@ -1,4 +1,4 @@
-# ksp_model.py - математическая модель спуска зонда в KSP (Tekto), система (11)
+# ksp_model.py - математическая модель спуска зонда в KSP (Tekto), система (13)
 #     dr/dt   = v_r
 #     dv_r/dt = -GM/r^2 + v_t^2/r - k*v_r
 #     dv_t/dt = -v_r*v_t/r      - k*v_t
