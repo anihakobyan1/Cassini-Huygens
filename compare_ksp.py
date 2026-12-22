@@ -1,8 +1,8 @@
 # compare_ksp.py - сравнение модели с полётом в KSP (Tekto)
 # Вход:  data/ksp/theoretical_ksp.csv (ksp_model.py), data/ksp/main_flight/ksp_telemetry.csv
 # Выход: data/figures/comparison_ksp.png и числа для п. 3.5 отчёта
-#     delta(t) = |V_модель - V_KSP| / |V_KSP| * 100 %     (9)
-#     RMSE = sqrt(mean((h_модель - h_KSP)^2))          (10)
+#     delta(t) = |V_модель - V_KSP| / |V_KSP| * 100 %     (18)
+#     RMSE = sqrt(mean((h_модель - h_KSP)^2))          (19)
 import os
 
 import numpy as np
@@ -26,7 +26,7 @@ h_real, V_real = h_k[common], V_k[common]
 h_model = np.interp(t, t_m, h_m)
 V_model = np.interp(t, t_m, V_m)
 
-# ---------- Погрешности (9) и (10) ----------
+# ---------- Погрешности (18) и (19) ----------
 delta = np.abs(V_model - V_real) / np.abs(V_real) * 100
 rmse_h = np.sqrt(np.mean((h_model - h_real) ** 2))
 rmse_V = np.sqrt(np.mean((V_model - V_real) ** 2))
