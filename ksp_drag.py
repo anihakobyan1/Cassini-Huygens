@@ -3,8 +3,7 @@
 #     M = V / a,  a = sqrt(gamma*R*T/M)   (число Маха; a - скорость звука по температуре Tekto.cfg)
 # До раскрытия купола C_d*S разное на дозвуке и на сверхзвуке, поэтому для этого этапа
 # две константы: M < 1 и M >= 1. Для полураскрытого и раскрытого купола - по одной.
-# Константы берутся из ИСПЫТАТЕЛЬНОГО полёта, а модель проверяется на ОСНОВНОМ,
-# поэтому основной полёт в построение модели не попадает.
+# Константы берутся из ИСПЫТАТЕЛЬНОГО полёта, а модель проверяется на ОСНОВНОМ
 # Вход:  data/ksp/test_flight/ksp_telemetry.csv
 # Выход: числа для ksp_model.py (печатаются)
 import numpy as np
@@ -39,10 +38,3 @@ print(f"CDS_SUBSONIC = {np.median(cds[subsonic]):.2f}      # без купола
 print(f"CDS_SUPERSONIC = {np.median(cds[supersonic]):.2f}    # без купола, M >= 1")
 print(f"CDS_SEMI = {np.median(cds[semi]):.2f}          # полураскрытый купол")
 print(f"CDS_FULL = {np.median(cds[full]):.1f}          # раскрытый купол")
-
-print("\nРазброс (90 % значений между low и high):")
-for name, part in [("без купола, M < 1", subsonic), ("без купола, M >= 1", supersonic),
-                   ("полураскрыт", semi), ("раскрыт", full)]:
-    low = np.percentile(cds[part], 5)
-    high = np.percentile(cds[part], 95)
-    print(f"   {name}: медиана {np.median(cds[part]):.2f} м^2, low {low:.2f}, high {high:.2f}")
