@@ -1,18 +1,10 @@
-# accuracy_check.py - проверка точности численного решения (п. 3.4 отчёта)
-# Погрешность RK4 пропорциональна шагу в 4-й степени: если при уменьшении шага результат
-# почти не меняется, шаг выбран правильно.
+# accuracy_check.py - проверка точности численного решения (раздел 2.4 отчёта)
+# Если при уменьшении шага результат почти не меняется, шаг выбран правильно.
 #   Титан: шаг 0,5 с (как в модели), 0,25 с и эталон 0,05 с.
 #   KSP:   шаг 0,05 с (как в модели) и эталон 0,01 с.
-# Запуск из корня проекта: python tests/accuracy_check.py
-import os
-import sys
-
+# Запуск из корня проекта: python tests/accuracy_check.py (или кнопкой Run в VS Code)
 import numpy as np
 
-# скрипт лежит в tests/, а данные и ksp_model.py - в корне проекта
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(ROOT)
-sys.path.insert(0, ROOT)
 
 # ---------- Титан: исходные данные как в descent_model.py ----------
 GM = 8.978e12
@@ -79,7 +71,9 @@ print(f"  шаг 0,5 с против эталона: разница по выс�
 print(f"  время посадки: {land1:.2f} с (0,5 с), {land2:.2f} с (0,25 с), {land3:.2f} с (эталон)")
 
 # ---------- KSP: та же модель ksp_model.py с шагом 0,05 с и 0,01 с ----------
-print("\nKSP (ksp_model.py запускается при импорте)")
+print("\nKSP")
+import sys
+sys.path.append(".")                # искать ksp_model.py в текущей папке - корне проекта
 import ksp_model as km
 
 start = [km.R + km.h0, km.vr0, km.vt0]
