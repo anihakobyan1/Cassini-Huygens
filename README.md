@@ -19,7 +19,7 @@
 | `ksp_drag.py` | константы зонда по испытательному полёту KSP: масса и Cd*S (дозвук, сверхзвук, полураскрытый и раскрытый купол) |
 | `ksp_model.py` | модель 2, система (11), RK4 с шагом 0,05 с -> `data/ksp/theoretical_ksp.csv` |
 | `compare_ksp.py` | модель 2 против основного полёта KSP: delta(t), RMSE, график `data/figures/comparison_ksp.png` |
-| `autopilot_v8.py` | автопилот kRPC (Джамаль): отстрел ступеней, SAS зонда, запись телеметрии |
+| `autopilot_v8.py` | автопилот kRPC: отстрел ступеней, SAS зонда, запись телеметрии |
 | `tests/accuracy_check.py` | проверка шага RK4: Титан 0,5 / 0,25 / 0,05 с, KSP 0,05 / 0,01 с |
 | `tests/ksp_variants.py` | модель 2 без горизонтальной скорости и без сопротивления: график `data/figures/ksp_variants.png` |
 
