@@ -11,7 +11,7 @@
 
 ## Материалы
 
-* **Видео полёта в KSP, отчёт и презентация:** [ССЫЛКА_НА_ПАПКУ_GOOGLE_ДИСКА](https://drive.google.com/drive/folders/1UO0XB-QZ-W1dya1I4yRX2SJhPQVu-khv)
+* **Видео полёта в KSP, отчёт и презентация:** [Открыть папку](https://drive.google.com/drive/folders/1UO0XB-QZ-W1dya1I4yRX2SJhPQVu-khv)
 
 ## Файлы
 
