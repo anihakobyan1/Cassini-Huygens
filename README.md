@@ -9,6 +9,10 @@
 
 Обе модели решаются методом Рунге-Кутты 4-го порядка (RK4) с постоянным шагом, написанным вручную.
 
+## Материалы
+
+* **Видео полёта в KSP, отчёт и презентация:** [ССЫЛКА_НА_ПАПКУ_GOOGLE_ДИСКА](https://drive.google.com/drive/folders/1UO0XB-QZ-W1dya1I4yRX2SJhPQVu-khv)
+
 ## Файлы
 
 | Файл | Что делает |
@@ -22,6 +26,7 @@
 | `autopilot_v8.py` | автопилот kRPC (Джамаль): отстрел ступеней, SAS зонда, запись телеметрии |
 | `tests/accuracy_check.py` | проверка шага RK4: Титан 0,5 / 0,25 / 0,05 с, KSP 0,05 / 0,01 с |
 | `tests/ksp_variants.py` | модель 2 без горизонтальной скорости и без сопротивления: график `data/figures/ksp_variants.png` |
+| `slides_figures.py` | те же графики, что в отчёте, с подписями ключевых моментов для презентации: `data/figures/slide_*.png` |
 
 ## Данные
 
@@ -31,7 +36,8 @@
 | `data/ksp/Tekto.cfg` | файл мода с параметрами Tekto (радиус, g, таблицы давления и температуры, газ) |
 | `data/ksp/test_flight/` | испытательный полёт: из него берутся константы зонда (`ksp_drag.py`) |
 | `data/ksp/main_flight/` | основной полёт: с ним сравнивается модель (`compare_ksp.py`) |
-| `data/figures/` | графики для отчёта |
+| `data/figures/` | графики для отчёта и презентации |
+| `docs/` | отчёт и презентация (PDF, Word, PowerPoint) |
 
 `Tekto.cfg` взят из мода Outer Planets Mod 2.2.11 (github.com/Poodmund/Outer-Planets-Mod,
 лицензия CC BY-NC-SA 4.0).
@@ -68,6 +74,10 @@ KSP:
 
     python tests/accuracy_check.py
     python tests/ksp_variants.py
+
+Графики для презентации (после всех скриптов выше):
+
+    python slides_figures.py
 
 ## Численный метод
 
