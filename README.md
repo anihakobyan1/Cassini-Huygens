@@ -26,7 +26,6 @@
 | `autopilot_v8.py` | автопилот kRPC: отстрел ступеней, SAS зонда, запись телеметрии |
 | `tests/accuracy_check.py` | проверка шага RK4: Титан 0,5 / 0,25 / 0,05 с, KSP 0,05 / 0,01 с |
 | `tests/ksp_variants.py` | модель 2 без горизонтальной скорости и без сопротивления: график `data/figures/ksp_variants.png` |
-| `slides_figures.py` | те же графики, что в отчёте, с подписями ключевых моментов для презентации: `data/figures/slide_*.png` |
 
 ## Данные
 
@@ -37,7 +36,6 @@
 | `data/ksp/test_flight/` | испытательный полёт: из него берутся константы зонда (`ksp_drag.py`) |
 | `data/ksp/main_flight/` | основной полёт: с ним сравнивается модель (`compare_ksp.py`) |
 | `data/figures/` | графики для отчёта и презентации |
-| `docs/` | отчёт и презентация (PDF, Word, PowerPoint) |
 
 `Tekto.cfg` взят из мода Outer Planets Mod 2.2.11 (github.com/Poodmund/Outer-Planets-Mod,
 лицензия CC BY-NC-SA 4.0).
