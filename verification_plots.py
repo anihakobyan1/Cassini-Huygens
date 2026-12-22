@@ -2,8 +2,8 @@
 # Вход:  data/HASI_L4_ALTITUDE_PROFILE.TAB, data/HASI_L4_VELOCITY_PROFILE.TAB,
 #        data/theoretical_trajectory.csv
 # Выход: data/figures/comparison_titan.png и числа для отчёта
-#     delta(t) = |v_модель - v_миссия| / |v_миссия| * 100 %     (9)
-#     RMSE = sqrt(mean((y_модель - y_миссия)^2))          (10)
+#     delta(t) = |v_модель - v_миссия| / |v_миссия| * 100 %     (18)
+#     RMSE = sqrt(mean((y_модель - y_миссия)^2))          (19)
 import os
 
 import matplotlib.pyplot as plt
@@ -54,7 +54,7 @@ y_real, v_real = y_r[common], v_r[common]
 y_model = np.interp(t, t_m, y_m)
 v_model = np.interp(t, t_m, v_m)
 
-# ---------- Погрешности (9) и (10) ----------
+# ---------- Погрешности (18) и (19) ----------
 delta = np.abs(v_model - v_real) / np.abs(v_real) * 100.0
 rmse_y = np.sqrt(np.mean((y_model - y_real) ** 2))
 rmse_v = np.sqrt(np.mean((v_model - v_real) ** 2))
