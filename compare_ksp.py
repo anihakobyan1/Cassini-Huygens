@@ -34,11 +34,9 @@ rmse_V = np.sqrt(np.mean((V_model - V_real) ** 2))
 # моменты полураскрытия и полного раскрытия купола: первая точка этапа 2 и этапа 3
 switch_m = [t_m[stage_m == 2][0], t_m[stage_m == 3][0]]
 switch_k = [t_k[stage_k == 2][0], t_k[stage_k == 3][0]]
-# участок, где полностью раскрыт купол только у одного из двух
-# (-1 с: шаг модели перед раскрытием, +30 с: наполнение купола в игре)
-gap_from = min(switch_m[1], switch_k[1]) - 1
-gap_to = max(switch_m[1], switch_k[1]) + 30
-gap = (t >= gap_from) & (t <= gap_to)
+# участок до полного раскрытия купола в модели: самая большая погрешность на нём
+before = t < switch_m[1]
+worst = np.argmax(np.where(before, delta, 0))
 
 print("                                   Модель        KSP")
 print(f"Полураскрытие купола, с         {switch_m[0]:8.0f}   {switch_k[0]:8.0f}")
@@ -49,8 +47,7 @@ print(f"Скорость посадки, м/с           {V_m[-1]:8.2f}   {V_k[-
 print(f"\nRMSE по высоте:   {rmse_h:.0f} м")
 print(f"RMSE по скорости: {rmse_V:.2f} м/с")
 print(f"Погрешность по скорости: медиана {np.median(delta):.1f} %, 95 % точек - меньше {np.percentile(delta, 95):.1f} %")
-print(f"   без участка несовпадения момента раскрытия ({gap_to - gap_from:.0f} с): "
-      f"медиана {np.median(delta[~gap]):.1f} %, максимум {delta[~gap].max():.1f} %")
+print(f"До полного раскрытия купола: максимум {delta[worst]:.1f} % (t = {t[worst]:.0f} с)")
 
 # ---------- Графики ----------
 fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(9, 10), sharex=True)
