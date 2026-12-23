@@ -18,7 +18,7 @@ DT = 0.5               # с, шаг метода
 #        название                        до времени, с  m, кг    S, м^2   Cd
 stages = [("Основной купол + щит",        32.5,          287.60,  54.11,  0.55),
           ("Основной купол без щита",     900.0,         206.91,  54.11,  0.55),
-          ("Стабилизирующий купол",       None,          201.51,   7.21,  0.70)]   # None - до поверхности
+          ("Стабилизирующий купол",       np.inf,        201.51,   7.21,  0.70)]   # np.inf - до поверхности
 
 # ---------- Плотность атмосферы ----------
 table = np.loadtxt("data/titan_density_profile.csv", delimiter=",", skiprows=1)
@@ -57,7 +57,7 @@ landed = False
 
 for number, (name, t_end, m, S, Cd) in enumerate(stages, start=1):
     t_begin = t
-    while t_end is None or t < t_end - 1e-9:        # этап идёт до своего времени (последний - до земли)
+    while t < t_end:                # этап идёт до своего времени (последний - до земли)
         new_state = rk4_step(state, DT, m, S, Cd)
         if new_state[0] <= 0:                       # поверхность внутри шага
             part = state[0] / (state[0] - new_state[0])   # доля шага до поверхности
