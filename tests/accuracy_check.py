@@ -14,7 +14,7 @@ v0 = -400
 #          до времени, с  m, кг    S, м^2   Cd
 stages = [(32.5,         287.60,  54.11,  0.55),
           (900.0,        206.91,  54.11,  0.55),
-          (None,         201.51,   7.21,  0.70)]   # None - до поверхности
+          (np.inf,       201.51,   7.21,  0.70)]   # np.inf - до поверхности
 
 table = np.loadtxt("data/titan_density_profile.csv", delimiter=",", skiprows=1)
 table_h = table[:, 0]
@@ -45,7 +45,7 @@ def solve_titan(dt):
     t = 0.0
     state = np.array([y0, v0], dtype=float)
     for t_end, m, S, Cd in stages:
-        while t_end is None or t < t_end - 1e-9:
+        while t < t_end:
             new_state = rk4_step(state, dt, m, S, Cd)
             if new_state[0] <= 0:                          # поверхность внутри шага
                 part = state[0] / (state[0] - new_state[0])
@@ -71,7 +71,7 @@ print(f"  шаг 0,5 с против эталона: разница по выс�
 print(f"  время посадки: {land1:.2f} с (0,5 с), {land2:.2f} с (0,25 с), {land3:.2f} с (эталон)")
 
 # ---------- KSP: та же модель ksp_model.py с шагом 0,05 с и 0,01 с ----------
-print("\nKSP")
+print("\nKSP (ksp_model.py запускается при импорте)")
 import sys
 sys.path.append(".")                # искать ksp_model.py в текущей папке - корне проекта
 import ksp_model as km
