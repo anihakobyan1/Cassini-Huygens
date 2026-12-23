@@ -20,22 +20,19 @@ stage_k[ksp["chute_state"] == "semi_deployed"] = 2
 stage_k[ksp["chute_state"] == "deployed"] = 3
 
 # ---------- Модель в те же моменты, что запись KSP ----------
-common = t_k <= t_m[-1]
-t = t_k[common]
-h_real, V_real = h_k[common], V_k[common]
-h_model = np.interp(t, t_m, h_m)
-V_model = np.interp(t, t_m, V_m)
+h_model = np.interp(t_k, t_m, h_m)
+V_model = np.interp(t_k, t_m, V_m)
 
 # ---------- Погрешности (18) и (19) ----------
-delta = np.abs(V_model - V_real) / np.abs(V_real) * 100
-rmse_h = np.sqrt(np.mean((h_model - h_real) ** 2))
-rmse_V = np.sqrt(np.mean((V_model - V_real) ** 2))
+delta = np.abs(V_model - V_k) / np.abs(V_k) * 100
+rmse_h = np.sqrt(np.mean((h_model - h_k) ** 2))
+rmse_V = np.sqrt(np.mean((V_model - V_k) ** 2))
 
 # моменты полураскрытия и полного раскрытия купола: первая точка этапа 2 и этапа 3
 switch_m = [t_m[stage_m == 2][0], t_m[stage_m == 3][0]]
 switch_k = [t_k[stage_k == 2][0], t_k[stage_k == 3][0]]
 # участок до полного раскрытия купола в модели: самая большая погрешность на нём
-before = t < switch_m[1]
+before = t_k < switch_m[1]
 worst = np.argmax(np.where(before, delta, 0))
 
 print("                                   Модель        KSP")
@@ -47,7 +44,7 @@ print(f"Скорость посадки, м/с           {V_m[-1]:8.2f}   {V_k[-
 print(f"\nRMSE по высоте:   {rmse_h:.0f} м")
 print(f"RMSE по скорости: {rmse_V:.2f} м/с")
 print(f"Погрешность по скорости: медиана {np.median(delta):.1f} %, 95 % точек - меньше {np.percentile(delta, 95):.1f} %")
-print(f"До полного раскрытия купола: максимум {delta[worst]:.1f} % (t = {t[worst]:.0f} с)")
+print(f"До полного раскрытия купола: максимум {delta[worst]:.1f} % (t = {t_k[worst]:.0f} с)")
 
 # ---------- Графики ----------
 fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(9, 10), sharex=True)
@@ -63,7 +60,7 @@ ax2.set_yscale("log")
 ax2.set_ylabel("Скорость, м/с")
 ax2.legend()
 
-ax3.plot(t / 60, delta, color="tab:blue")
+ax3.plot(t_k / 60, delta, color="tab:blue")
 ax3.set_ylim(0, 100)
 ax3.set_ylabel("Погрешность по скорости, %")
 ax3.set_xlabel("Время от отделения зонда, мин (игровое)")
