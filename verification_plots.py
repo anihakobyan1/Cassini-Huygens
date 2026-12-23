@@ -48,16 +48,13 @@ t_m, y_m, v_m, phase_m = model[:, 0], model[:, 1], model[:, 2], model[:, 4]
 t_r, y_r, v_r = load_real_trajectory()
 
 # ---------- Модель в те же моменты, что миссия ----------
-common = t_r <= t_m[-1]
-t = t_r[common]
-y_real, v_real = y_r[common], v_r[common]
-y_model = np.interp(t, t_m, y_m)
-v_model = np.interp(t, t_m, v_m)
+y_model = np.interp(t_r, t_m, y_m)
+v_model = np.interp(t_r, t_m, v_m)
 
 # ---------- Погрешности (18) и (19) ----------
-delta = np.abs(v_model - v_real) / np.abs(v_real) * 100.0
-rmse_y = np.sqrt(np.mean((y_model - y_real) ** 2))
-rmse_v = np.sqrt(np.mean((v_model - v_real) ** 2))
+delta = np.abs(v_model - v_r) / np.abs(v_r) * 100.0
+rmse_y = np.sqrt(np.mean((y_model - y_r) ** 2))
+rmse_v = np.sqrt(np.mean((v_model - v_r) ** 2))
 
 # ---------- Ключевые моменты ----------
 # этапы сменяются по таймеру (32,5 с и 900 с), поэтому сравниваем высоты в эти моменты
@@ -79,7 +76,7 @@ print(f"RMSE по высоте:   {rmse_y:.0f} м")
 print(f"RMSE по скорости: {rmse_v:.2f} м/с")
 print(
     f"Погрешность по скорости: медиана {np.median(delta):.1f} %, среднее {np.mean(delta):.1f} %, "
-    f"максимум {delta.max():.0f} % (t = {t[np.argmax(delta)]:.0f} с)"
+    f"максимум {delta.max():.0f} % (t = {t_r[np.argmax(delta)]:.0f} с)"
 )
 
 # ---------- Таблица 4: контрольные высоты ----------
@@ -107,7 +104,7 @@ ax2.set_yscale("log")
 ax2.set_ylabel("Скорость снижения, м/с")
 ax2.legend()
 
-ax3.plot(t / 60, delta, color="tab:blue")
+ax3.plot(t_r / 60, delta, color="tab:blue")
 ax3.set_ylim(0, 100)
 ax3.set_ylabel("Погрешность по скорости, %")
 ax3.set_xlabel("Время от раскрытия основного купола, мин")
